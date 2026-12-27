@@ -2,16 +2,16 @@
 
 ## 환경 설정
 
-### 표준프레임워크 실행환경 5.0 (Boot 적용)
+### 표준프레임워크 실행환경 5.1 (Boot 적용)
 
 | 항목 | 버전 |
 | :--- | :--- |
 | JDK | 17 |
 | Jakarta EE | 10 |
 | Servlet | 6.0 |
-| Spring Framework | 6.2.11 |
-| Spring Boot | 3.5.6 |
-| Spring AI | 1.0.1 |
+| Spring Framework | 6.2.19 |
+| Spring Boot | 3.5.16 |
+| Spring AI | 1.1.8 |
 
 ### 개발 및 빌드 도구
 
@@ -32,8 +32,8 @@
 ## 사용 기술
 
 1. Java 17
-2. Spring Boot 3.5.6 (Maven)
-3. Spring AI 1.0.1
+2. Spring Boot 3.5.16 (Maven)
+3. Spring AI 1.1.8
 4. Redis Stack
 5. Ollama
 6. ONNX Runtime (로컬 임베딩)
@@ -612,7 +612,7 @@ image: <레지스트리>/spring-ai-rag-redis:1.0.0
 | `EMBEDDING_MODEL_PATH` | `spring.ai.embedding.transformer.onnx.modelUri` 내 치환 | `/models/spring-ai-Config/model/model.onnx` | ONNX 모델 경로 (PVC) |
 | `EMBEDDING_TOKENIZER_PATH` | `spring.ai.embedding.transformer.tokenizer.uri` 내 치환 | `/models/spring-ai-Config/model/tokenizer.json` | 토크나이저 경로 (PVC) |
 | `MANAGEMENT_HEALTH_PROBES_ENABLED` | `management.health.probes.enabled` | `true` | K8s readiness/liveness probe 활성화 |
-| `MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE` | `management.endpoints.web.exposure.include` | `health,info` | Actuator 노출 엔드포인트 |
+| `MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE` | `management.endpoints.web.exposure.include` | `health` | Actuator 노출 엔드포인트 |
 
 > **user.home 분리** — DJL은 네이티브 라이브러리를 `user.home/.djl.ai/`에 캐시한다.
 > `readOnlyRootFilesystem: true` 환경에서 쓰기 실패를 막기 위해 `deployment.yaml`의
