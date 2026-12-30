@@ -7,7 +7,7 @@ import org.springframework.boot.test.context.runner.ApplicationContextRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import redis.clients.jedis.JedisPooled;
+import redis.clients.jedis.RedisClient;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
@@ -15,9 +15,9 @@ import static org.mockito.Mockito.mock;
 /**
  * {@code rag.retrieval.hybrid.enabled} 토글에 따른 빈 등록 동작을 검증한다.
  *
- * <p>off(기본) 상태에서는 {@link EgovHybridRedisConfig} 의 빈(JedisPooled·하이브리드
+ * <p>off(기본) 상태에서는 {@link EgovHybridRedisConfig} 의 빈(RedisClient·하이브리드
  * retriever)이 등록되지 않아, dense {@link VectorStoreDocumentRetriever} 만 존재한다.
- * on 상태에서는 하이브리드 빈이 추가로 등록된다. JedisPooled 빈은 실제 접속을
+ * on 상태에서는 하이브리드 빈이 추가로 등록된다. RedisClient 빈은 실제 접속을
  * 열지 않는다(명령 실행 전까지 lazy).</p>
  */
 class EgovHybridRedisConfigToggleTest {
@@ -35,18 +35,18 @@ class EgovHybridRedisConfigToggleTest {
         runner.run(context -> {
             assertThat(context).hasNotFailed();
             assertThat(context).doesNotHaveBean(EgovHybridDocumentRetriever.class);
-            assertThat(context).doesNotHaveBean(JedisPooled.class);
+            assertThat(context).doesNotHaveBean(RedisClient.class);
             assertThat(context).hasSingleBean(VectorStoreDocumentRetriever.class);
         });
     }
 
     @Test
-    @DisplayName("토글 on: 하이브리드 retriever·JedisPooled 빈 등록")
+    @DisplayName("토글 on: 하이브리드 retriever·RedisClient 빈 등록")
     void hybridBeansPresentWhenEnabled() {
         runner.withPropertyValues("rag.retrieval.hybrid.enabled=true").run(context -> {
             assertThat(context).hasNotFailed();
             assertThat(context).hasSingleBean(EgovHybridDocumentRetriever.class);
-            assertThat(context).hasSingleBean(JedisPooled.class);
+            assertThat(context).hasSingleBean(RedisClient.class);
             assertThat(context).hasSingleBean(VectorStoreDocumentRetriever.class);
         });
     }

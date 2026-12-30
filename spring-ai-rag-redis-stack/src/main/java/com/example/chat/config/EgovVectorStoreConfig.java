@@ -7,7 +7,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import lombok.extern.slf4j.Slf4j;
-import redis.clients.jedis.JedisPooled;
+import redis.clients.jedis.RedisClient;
 
 /**
  * RediSearch 인덱스에 원본 문서 id 메타데이터 필드를 등록하는 벡터 저장소 구성.
@@ -53,7 +53,7 @@ public class EgovVectorStoreConfig {
         log.info("RedisVectorStore 구성 - index: {}, prefix: {}, metadataField: {}",
                 indexName, prefix, ORIGINAL_ID_FIELD);
 
-        return RedisVectorStore.builder(new JedisPooled(redisHost, redisPort), embeddingModel)
+        return RedisVectorStore.builder(RedisClient.create(redisHost, redisPort), embeddingModel)
                 .indexName(indexName)
                 .prefix(prefix)
                 .initializeSchema(initializeSchema)

@@ -10,15 +10,12 @@ import org.springframework.beans.factory.config.ConfigurableListableBeanFactory;
 import org.springframework.beans.factory.support.BeanDefinitionRegistry;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.TestConfiguration;
-import org.springframework.boot.test.web.client.TestRestTemplate;
-import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
 import org.springframework.context.annotation.Bean;
 import org.springframework.core.io.ByteArrayResource;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.web.servlet.client.RestTestClient;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 
@@ -39,14 +36,10 @@ import dev.langchain4j.store.embedding.EmbeddingStore;
  *
  * <p>지원하지 않는 확장자로 보내는 이유 — 요청이 파서를 통과했는지만 보면 되고, 서비스가 확장자
  * 검사에서 곧바로 400 을 돌려주므로 디스크에 아무것도 쓰지 않는다. 한도에 걸린 413 은 본문이
- * 비어 있어 구분된다.
- *
- * <p>총 20MB(요청 상한) 경계는 여기서 다루지 않는다. 이 모듈은 webflux 를 함께 의존해
- * {@link TestRestTemplate} 이 reactor-netty 클라이언트를 쓰는데, 그 클라이언트가 20MB 멀티파트
- * 본문을 서버 한도와 무관하게 끝내 전송하지 못한다. 요청 상한은 spring-ai 모듈 쪽 같은 이름의
- * 테스트가 덮는다.
+ * 비어 있어 구분됩니다.
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@AutoConfigureRestTestClient
 class EgovDocumentUploadMultipartLimitTest {
 
     private static final int FIVE_MB = 5 * 1024 * 1024;
@@ -63,24 +56,22 @@ class EgovDocumentUploadMultipartLimitTest {
     @MockitoBean
     private EmbeddingStore<TextSegment> embeddingStore;
 
-    @LocalServerPort
-    int port;
-
     @Autowired
-    TestRestTemplate rest;
+    RestTestClient rest;
 
     @Test
     @DisplayName("계약 상한인 5MB 파일 1개가 서비스까지 도달한다")
     void singleFileAtContractLimitReachesService() {
-        ResponseEntity<String> response = upload(FIVE_MB);
-
-        assertThat(response.getStatusCode().value())
-                .as("413 이면 멀티파트 한도가 업로드 계약보다 낮은 것이다")
-                .isEqualTo(400);
-        assertThat(response.getBody()).contains("지원하지 않는 파일 형식입니다.");
+        assertReachesService(FIVE_MB);
     }
 
-    private ResponseEntity<String> upload(int... sizes) {
+    @Test
+    @DisplayName("총 20MB(5MB × 4) 요청의 서비스 도달 여부")
+    void requestAtContractLimitReachesService() {
+        assertReachesService(FIVE_MB, FIVE_MB, FIVE_MB, FIVE_MB);
+    }
+
+    private void assertReachesService(int... sizes) {
         MultiValueMap<String, Object> body = new LinkedMultiValueMap<>();
         for (int i = 0; i < sizes.length; i++) {
             final String filename = "doc" + i + ".txt";
@@ -91,10 +82,11 @@ class EgovDocumentUploadMultipartLimitTest {
                 }
             });
         }
-        HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.MULTIPART_FORM_DATA);
-        return rest.postForEntity("http://localhost:" + port + "/api/documents/upload",
-                new HttpEntity<>(body, headers), String.class);
+        rest.post().uri("/api/documents/upload")
+                .contentType(MediaType.MULTIPART_FORM_DATA)
+                .body(body).exchange()
+                .expectStatus().isBadRequest()
+                .expectBody(String.class).value(text -> assertThat(text).contains("지원하지 않는 파일 형식입니다."));
     }
 
     @TestConfiguration

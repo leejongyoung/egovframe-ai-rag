@@ -17,8 +17,7 @@ spring:
       base-url: http://localhost:11434
       chat:
         model: qwen3-4b:Q4_K_M
-        options:
-          temperature: 0.4
+        temperature: 0.4
 
     # 로컬 ONNX 모델 사용 설정
     model:
@@ -174,7 +173,7 @@ rag:
     lexicon-path:         # (옵션) 운영자 확장 렉시콘 외부경로. 미설정 시 시드만
 
   # 하이브리드 검색(dense 벡터 + lexical RediSearch FT.SEARCH) 설정
-  # enabled:true 일 때만 lexical 채널(JedisPooled)·하이브리드 retriever 빈이 등록된다.
+  # enabled:true 일 때만 lexical 채널(RedisClient)·하이브리드 retriever 빈을 등록합니다.
   # off(기본)에서는 기존 dense 단독 검색이 그대로 동작한다(빈 모호성 없음).
   retrieval:
     hybrid:

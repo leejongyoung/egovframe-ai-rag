@@ -7,15 +7,12 @@ import org.junit.jupiter.api.Test;
 import org.springframework.ai.embedding.EmbeddingModel;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.web.client.TestRestTemplate;
-import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
 import org.springframework.core.io.ByteArrayResource;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.web.servlet.client.RestTestClient;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 
@@ -31,6 +28,7 @@ import org.springframework.util.MultiValueMap;
  * 비어 있어 구분된다.
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@AutoConfigureRestTestClient
 @ActiveProfiles("test")
 class EgovDocumentUploadMultipartLimitTest {
 
@@ -39,32 +37,22 @@ class EgovDocumentUploadMultipartLimitTest {
     @MockitoBean
     EmbeddingModel embeddingModel;
 
-    @LocalServerPort
-    int port;
-
     @Autowired
-    TestRestTemplate rest;
+    RestTestClient rest;
 
     @Test
     @DisplayName("계약 상한인 5MB 파일 1개가 서비스까지 도달한다")
     void singleFileAtContractLimitReachesService() {
-        assertReachesService(upload(FIVE_MB));
+        assertReachesService(FIVE_MB);
     }
 
     @Test
     @DisplayName("계약 상한인 총 20MB(5MB × 4) 요청이 서비스까지 도달한다")
     void requestAtContractLimitReachesService() {
-        assertReachesService(upload(FIVE_MB, FIVE_MB, FIVE_MB, FIVE_MB));
+        assertReachesService(FIVE_MB, FIVE_MB, FIVE_MB, FIVE_MB);
     }
 
-    private void assertReachesService(ResponseEntity<String> response) {
-        assertThat(response.getStatusCode().value())
-                .as("413 이면 멀티파트 한도가 업로드 계약보다 낮은 것이다")
-                .isEqualTo(400);
-        assertThat(response.getBody()).contains("지원하지 않는 파일 형식입니다.");
-    }
-
-    private ResponseEntity<String> upload(int... sizes) {
+    private void assertReachesService(int... sizes) {
         MultiValueMap<String, Object> body = new LinkedMultiValueMap<>();
         for (int i = 0; i < sizes.length; i++) {
             final String filename = "doc" + i + ".txt";
@@ -75,9 +63,10 @@ class EgovDocumentUploadMultipartLimitTest {
                 }
             });
         }
-        HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.MULTIPART_FORM_DATA);
-        return rest.postForEntity("http://localhost:" + port + "/api/documents/upload",
-                new HttpEntity<>(body, headers), String.class);
+        rest.post().uri("/api/documents/upload")
+                .contentType(MediaType.MULTIPART_FORM_DATA)
+                .body(body).exchange()
+                .expectStatus().isBadRequest()
+                .expectBody(String.class).value(text -> assertThat(text).contains("지원하지 않는 파일 형식입니다."));
     }
 }

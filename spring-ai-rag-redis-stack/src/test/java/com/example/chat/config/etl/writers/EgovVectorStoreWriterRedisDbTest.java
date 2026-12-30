@@ -23,7 +23,7 @@ import org.testcontainers.utility.DockerImageName;
 
 import com.example.chat.config.EgovVectorStoreConfig;
 
-import redis.clients.jedis.JedisPooled;
+import redis.clients.jedis.RedisClient;
 import redis.clients.jedis.search.Query;
 
 /**
@@ -69,7 +69,7 @@ class EgovVectorStoreWriterRedisDbTest {
 
     private RedisVectorStore vectorStore(String indexName) {
         RedisVectorStore store = RedisVectorStore
-                .builder(new JedisPooled(REDIS.getHost(), REDIS.getMappedPort(6379)),
+                .builder(RedisClient.create(REDIS.getHost(), REDIS.getMappedPort(6379)),
                         new DeterministicEmbeddingModel())
                 .indexName(indexName)
                 .prefix(indexName + ":")
@@ -146,6 +146,6 @@ class EgovVectorStoreWriterRedisDbTest {
     }
 
     private long indexedCount(RedisVectorStore store, String indexName) {
-        return store.getJedis().ftSearch(indexName, new Query("*").setNoContent().limit(0, 0)).getTotalResults();
+        return store.getJedisClient().ftSearch(indexName, new Query("*").setNoContent().limit(0, 0)).getTotalResults();
     }
 }

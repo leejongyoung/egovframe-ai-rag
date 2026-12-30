@@ -6,12 +6,12 @@
 
 | 항목 | 버전 |
 | :--- | :--- |
-| JDK | 17 |
-| Jakarta EE | 10 |
-| Servlet | 6.0 |
-| Spring Framework | 6.2.19 |
-| Spring Boot | 3.5.16 |
-| Spring AI | 1.1.8 |
+| JDK | 17 · 21 · 25 (배포 대상 Java 17) |
+| Jakarta EE | 11 |
+| Servlet | 6.1 |
+| Spring Framework | 7.1.1 / 7.0.12 |
+| Spring Boot | 4.2.1 (기본) / 4.1.4 |
+| Spring AI | 2.1.1 / 2.0.4 |
 
 ### 개발 및 빌드 도구
 
@@ -32,8 +32,8 @@
 ## 사용 기술
 
 1. Java 17
-2. Spring Boot 3.5.16 (Maven)
-3. Spring AI 1.1.8
+2. Spring Boot 4.2.1 (Maven, 4.1.4 선택 시 `-Dspring-boot.version=4.1.4`)
+3. Spring AI 2.1.1 (Boot 4.1.4 선택 시 2.0.4)
 4. Redis Stack
 5. Ollama
 6. ONNX Runtime (로컬 임베딩)
@@ -359,8 +359,7 @@ spring:
       base-url: http://localhost:11434
       chat:
         model: qwen3-4b:Q4_K_M
-        options:
-          temperature: 0.4
+        temperature: 0.4
 
     # 로컬 ONNX 임베딩 모델 설정 (jar 외부 경로, OS 무관 ${user.home} 기준)
     # EMBEDDING_MODEL_PATH / EMBEDDING_TOKENIZER_PATH 환경변수로 경로 오버라이드 가능
@@ -420,7 +419,7 @@ rag:
       # top-k: 3             # 융합 결과 개수 (미지정 시 rag.top-k)
 ```
 
-`enabled: true`일 때만 lexical 채널(`JedisPooled`)과 하이브리드 retriever 빈이 등록된다. off(기본)에서는 기존 dense 단독 검색이 그대로 동작하므로 빈 모호성이 발생하지 않는다.
+`enabled: true`일 때만 lexical 채널(`RedisClient`)과 하이브리드 retriever 빈을 등록합니다. off(기본)에서는 기존 dense 단독 검색을 사용합니다.
 
 #### 동작 원리
 
@@ -496,7 +495,7 @@ redis-cli ping
 
 ```bash
 # 힙 메모리 증가
-java -Xmx4g -jar target/spring-ai-rag-redis-stack-1.0.0.jar
+java -Xmx4g -jar target/spring-ai-rag-redis-1.0.0.jar
 ```
 
 ## 참고 자료

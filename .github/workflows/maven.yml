@@ -12,6 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         java: [17, 21, 25]
+        boot: ['4.1.4', '4.2.1']
         module: [spring-ai-rag-redis-stack, langchain4j-ai-rag-postgre]
     steps:
       - uses: actions/checkout@v6
@@ -23,7 +24,7 @@ jobs:
           cache-dependency-path: ${{ matrix.module }}/pom.xml
       - name: Build and test with Maven
         working-directory: ${{ matrix.module }}
-        run: mvn -B -ntp -DfailIfNoTests=true clean verify
+        run: mvn -B -ntp -Dspring-boot.version=${{ matrix.boot }} -DfailIfNoTests=true clean verify
       - name: Reject skipped tests, including Docker integration tests
         working-directory: ${{ matrix.module }}
         run: |

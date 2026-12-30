@@ -2,9 +2,9 @@
 
 [![eGovFrame](https://img.shields.io/badge/eGovFrame-5.1.0-134F8C?labelColor=white&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNzMuMjgyIDE3My4yODIiPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xNzMuMjgyIDg2LjY1YzAgNDcuODQ0LTM4Ljc5NCA4Ni42MzItODYuNjQ2IDg2LjYzMkMzOC43OTkgMTczLjI4MiAwIDEzNC40OTQgMCA4Ni42NSAwIDM4Ljc4OCAzOC43OTkgMCA4Ni42MzYgMGM0Ny44NTIgMCA4Ni42NDYgMzguNzg4IDg2LjY0NiA4Ni42NSIvPjxwYXRoIGZpbGw9IiMwMDM3NjQiIGQ9Ik0xMjcuMzg5IDgwLjU5OGMtMTMuNzkxLTkuMzY1LTMxLjQzOS01LjU0Mi00MC43MTcgOC41MzMtNy43MiAxMS43NjctMTkuNDA1IDEzLjIzNS0yMy45MDYgMTMuMjM1LTE0Ljc1MSAwLTI0LjgyNC0xMC4zNjctMjcuODE4LTIxLjA5NWgtLjAxYy0uMDM5LS4xMDgtLjA1OS0uMi0uMDktLjMwNy0uMDI1LS4xMi0uMDU2LS4yMzMtLjA4OS0uMzY2LTEuMTc3LTQuNDY3LTEuNDY3LTYuNjA5LTEuNDY3LTExLjM2OCAwLTI1LjY1IDI2LjMyMS01NC4yMTMgNjQuMjE1LTU0LjIxMyAzOC44MjkgMCA2MS4wNSAyOS41NDUgNjYuNzggNDUuOTc5LS4xMDctLjI5NS0uMjA5LS41ODEtLjI5MS0uODc3LTExLjAxNS0zMi4xMjUtNDEuNDc0LTU1LjIxNi03Ny4zNTctNTUuMjE2LTQ1LjEzIDAtODEuNzI5IDM2LjU5LTgxLjcyOSA4MS43MzkgMCA0MC4zNTEgMjkuMTA4IDc0Ljg5MSA2OS40NzkgNzQuODkxIDMyLjE5NyAwIDUzLjg0Mi0xOC4wNTIgNjMuNzU3LTQyLjkzIDUuNDUtMTMuNjE0IDEuNTk1LTI5LjYwNS0xMC43NTctMzguMDA1Ii8%2BPHBhdGggZmlsbD0iI2U0MDMyZSIgZD0iTTE2NC43ODggNjIuNTg5Yy00Ljc3Ny0xNi4wMjYtMjcuMTUzLTQ3LjU3MS02Ny4yODItNDcuNTcxLTM3Ljg5NCAwLTY0LjIxNCAyOC41NjMtNjQuMjE0IDU0LjIxMiAwIDQuNzU5LjI5IDYuOTAxIDEuNDY2IDExLjM2OC0uNDg5LTEuOTUxLS43NC0zLjkwOC0uNzQtNS44MjMgMC0yNi43MjEgMjYuNzQxLTQ1LjIyNyA1NC4yNDgtNDUuMjI3IDM3LjIxOCAwIDY3LjM4OCAzMC4xNzQgNjcuMzg4IDY3LjM5IDAgMjkuMTczLTE2Ljc4NSA1NC40MzctNDEuMTc5IDY2LjU2NXYuMDIzYzMxLjQ1NS0xMS4zOTEgNTMuOTA4LTQxLjUxMiA1My45MDgtNzYuODg0IDAtOC4zNzgtMS4xMjctMTUuNzU5LTMuNTk1LTI0LjA1MyIvPjwvc3ZnPg%3D%3D)](https://www.egovframe.go.kr)
 [![Java](https://img.shields.io/badge/Java-17-007396?logo=openjdk&logoColor=white)](https://openjdk.org/projects/jdk/17/)
-[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5.16-6DB33F?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2.1-6DB33F?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
 [![Maven](https://img.shields.io/badge/Maven-3.9.9-C71A36?logo=apachemaven&logoColor=white)](https://maven.apache.org/)
-[![Spring AI](https://img.shields.io/badge/Spring%20AI-1.1.8-6DB33F?logo=spring&logoColor=white)](https://spring.io/projects/spring-ai)
+[![Spring AI](https://img.shields.io/badge/Spring%20AI-2.1.1-6DB33F?logo=spring&logoColor=white)](https://spring.io/projects/spring-ai)
 [![LangChain4j](https://img.shields.io/badge/LangChain4j-1.18.1-1C3C3C?logo=langchain&logoColor=white)](https://docs.langchain4j.dev/)
 [![Redis Stack](https://img.shields.io/badge/Redis%20Stack-FF4438?logo=redis&logoColor=white)](https://redis.io/about/redis-stack/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-PGVector-4169E1?logo=postgresql&logoColor=white)](https://github.com/pgvector/pgvector)
@@ -18,7 +18,7 @@ RAG(Retrieval-Augmented Generation) 기반의 AI 질의응답 시스템 샘플 �
 
 | 프로젝트 | AI 프레임워크 | 벡터 저장소 | 상세 문서 |
 | :------- | :----------- | :---------- | :-------- |
-| [spring-ai-rag-redis-stack](./spring-ai-rag-redis-stack) | Spring AI 1.1.8 | Redis Stack | [README](./README-spring-ai-rag-redis-stack.md) |
+| [spring-ai-rag-redis-stack](./spring-ai-rag-redis-stack) | Spring AI 2.1.1 / 2.0.4 | Redis Stack | [README](./README-spring-ai-rag-redis-stack.md) |
 | [langchain4j-ai-rag-postgre](./langchain4j-ai-rag-postgre) | LangChain4j 1.18.1 | PostgreSQL (PGVector) | [README](./README-langchain4j-ai-rag-postgre.md) |
 
 ## 모듈 기능 패리티
@@ -42,11 +42,13 @@ RAG(Retrieval-Augmented Generation) 기반의 AI 질의응답 시스템 샘플 �
 
 | 항목 | 버전 |
 | :--- | :--- |
-| JDK | 17 |
-| Spring Boot | 3.5.16 |
+| JDK | 17 · 21 · 25 (배포 대상 Java 17) |
+| Spring Boot | 4.2.1 (기본) / 4.1.4 |
 | Maven | 3.9.9 |
 | Ollama | 0.17.1 이상 |
 | Docker | 28.0.4 |
+
+두 예제는 eGovFrame 실행환경 5.1.0 라이브러리를 사용하는 Spring Boot 4 전환 실험입니다. 공식 지원 조합을 의미하지 않습니다. Docker를 실행한 뒤 각 예제 디렉터리에서 `mvn clean verify`로 기본 구성을, `mvn -Dspring-boot.version=4.1.4 clean verify`로 비교 구성을 검사합니다. Redis 예제는 Boot 버전에 맞춰 Spring AI 2.1.1 또는 2.0.4를 선택합니다.
 
 - Ollama 0.17.1 이전 버전에는 GGUF 모델 처리 과정에서 메모리 내 정보가 노출될 수 있는 취약점(CVE-2026-7482)이 존재하므로, 0.17.1 이상 버전 사용을 권장한다.
 

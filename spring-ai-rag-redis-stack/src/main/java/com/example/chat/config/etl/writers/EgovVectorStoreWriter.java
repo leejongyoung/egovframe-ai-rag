@@ -14,7 +14,7 @@ import com.example.chat.config.EgovVectorStoreConfig;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import redis.clients.jedis.JedisPooled;
+import redis.clients.jedis.RedisClient;
 import redis.clients.jedis.search.Query;
 import redis.clients.jedis.search.SearchResult;
 
@@ -133,7 +133,7 @@ public class EgovVectorStoreWriter implements DocumentWriter {
             return;
         }
 
-        JedisPooled jedis = redisVectorStore.getJedis();
+        RedisClient jedis = redisVectorStore.getJedisClient();
         long deletedChunks = 0;
         for (int from = 0; from < originalIds.size(); from += DELETE_BATCH_SIZE) {
             int to = Math.min(from + DELETE_BATCH_SIZE, originalIds.size());

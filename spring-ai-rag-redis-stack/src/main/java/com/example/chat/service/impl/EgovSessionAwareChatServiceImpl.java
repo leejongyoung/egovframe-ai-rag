@@ -224,8 +224,7 @@ public class EgovSessionAwareChatServiceImpl extends EgovAbstractServiceImpl imp
         if (model != null && !model.trim().isEmpty()) {
             requestSpec = requestSpec.options(ChatOptions.builder()
                     .model(model)
-                    .temperature(0.3)
-                    .build());
+                    .temperature(0.3));
             log.debug("지정된 모델로 응답 생성: {}", model);
         } else {
             log.debug("기본 모델로 응답 생성");

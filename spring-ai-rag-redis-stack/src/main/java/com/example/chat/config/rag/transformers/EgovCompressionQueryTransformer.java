@@ -127,9 +127,7 @@ public class EgovCompressionQueryTransformer {
 
         CompressionQueryTransformer compressionTransformer = CompressionQueryTransformer.builder()
             .chatClientBuilder(chatClient.mutate()
-                .defaultOptions(ChatOptions.builder()
-                    .temperature(0.0)
-                    .build()))
+                .defaultOptions(ChatOptions.builder().temperature(0.0)))
             .promptTemplate(customPromptTemplate)
             .build();
 

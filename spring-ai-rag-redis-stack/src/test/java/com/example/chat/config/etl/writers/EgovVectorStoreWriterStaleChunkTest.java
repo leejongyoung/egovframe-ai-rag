@@ -26,7 +26,7 @@ import org.springframework.ai.vectorstore.redis.RedisVectorStore;
 
 import com.example.chat.config.EgovVectorStoreConfig;
 
-import redis.clients.jedis.JedisPooled;
+import redis.clients.jedis.RedisClient;
 import redis.clients.jedis.search.Query;
 import redis.clients.jedis.search.SearchResult;
 
@@ -41,13 +41,13 @@ class EgovVectorStoreWriterStaleChunkTest {
     private static final String INDEX = "test-index";
 
     private final RedisVectorStore store = mock(RedisVectorStore.class);
-    private final JedisPooled jedis = mock(JedisPooled.class);
+    private final RedisClient jedis = mock(RedisClient.class);
 
     EgovVectorStoreWriterStaleChunkTest() {
         // 조회 결과가 비어 있으면 삭제 루프는 바로 끝난다.
         SearchResult empty = mock(SearchResult.class);
         when(empty.getDocuments()).thenReturn(List.of());
-        when(store.getJedis()).thenReturn(jedis);
+        when(store.getJedisClient()).thenReturn(jedis);
         when(jedis.ftSearch(eq(INDEX), any(Query.class))).thenReturn(empty);
     }
 

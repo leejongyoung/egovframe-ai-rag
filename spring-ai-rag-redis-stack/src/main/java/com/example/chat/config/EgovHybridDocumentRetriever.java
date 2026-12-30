@@ -4,7 +4,7 @@ import org.springframework.ai.document.Document;
 import org.springframework.ai.rag.Query;
 import org.springframework.ai.rag.retrieval.search.DocumentRetriever;
 
-import redis.clients.jedis.JedisPooled;
+import redis.clients.jedis.RedisClient;
 import redis.clients.jedis.search.SearchResult;
 
 import lombok.extern.slf4j.Slf4j;
@@ -63,23 +63,23 @@ public class EgovHybridDocumentRetriever implements DocumentRetriever {
     }
 
     /**
-     * 운영용 생성자. JedisPooled FT.SEARCH 기반 lexical 채널을 구성한다.
+     * 운영용 생성자. RedisClient FT.SEARCH 기반 lexical 채널을 구성한다.
      *
      * @param denseRetriever dense 벡터 검색 빈
-     * @param jedisPooled    lexical 검색용 JedisPooled
+     * @param redisClient    lexical 검색용 RedisClient
      * @param indexName      RediSearch 인덱스명(dense와 동일 인덱스 재사용)
      * @param denseWeight    dense 채널 가중치
      * @param lexicalWeight  lexical 채널 가중치
      * @param topK           반환할 상위 문서 개수
      */
     public EgovHybridDocumentRetriever(DocumentRetriever denseRetriever,
-                                       JedisPooled jedisPooled,
+                                       RedisClient redisClient,
                                        String indexName,
                                        double denseWeight,
                                        double lexicalWeight,
                                        int topK) {
         this(denseRetriever,
-                (queryText, k) -> ftSearch(jedisPooled, indexName, queryText, k),
+                (queryText, k) -> ftSearch(redisClient, indexName, queryText, k),
                 indexName, denseWeight, lexicalWeight, topK);
     }
 
@@ -145,12 +145,12 @@ public class EgovHybridDocumentRetriever implements DocumentRetriever {
     }
 
     /**
-     * JedisPooled FT.SEARCH로 lexical 검색을 수행한다. 정확→접두→중위 순으로
+     * RedisClient FT.SEARCH로 lexical 검색을 수행한다. 정확→접두→중위 순으로
      * 폴백하며, 회수가 발생한 첫 단계의 결과를 사용한다.
      *
      * @return 매칭 문서의 id 순위(상위가 앞). prefix를 벗긴 순수 id
      */
-    static List<String> ftSearch(JedisPooled jedis, String indexName, String queryText, int topK) {
+    static List<String> ftSearch(RedisClient jedis, String indexName, String queryText, int topK) {
         for (String q : EgovLexicalQueryBuilder.buildStagedQueries(queryText)) {
             redis.clients.jedis.search.Query searchQuery =
                     new redis.clients.jedis.search.Query(q)

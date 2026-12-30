@@ -6,11 +6,11 @@
 
 | 항목 | 버전 |
 | :--- | :--- |
-| JDK | 17 |
-| Jakarta EE | 10 |
-| Servlet | 6.0 |
-| Spring Framework | 6.2.19 |
-| Spring Boot | 3.5.16 |
+| JDK | 17 · 21 · 25 (배포 대상 Java 17) |
+| Jakarta EE | 11 |
+| Servlet | 6.1 |
+| Spring Framework | 7.1.1 / 7.0.12 |
+| Spring Boot | 4.2.1 (기본) / 4.1.4 |
 | LangChain4j | 1.18.1 |
 
 ### 개발 및 빌드 도구
@@ -32,7 +32,7 @@
 ## 사용 기술
 
 1. Java 17
-2. Spring Boot 3.5.16 (Maven)
+2. Spring Boot 4.2.1 (Maven, 4.1.4 선택 시 `-Dspring-boot.version=4.1.4`)
 3. LangChain4j 1.18.1 (AiServices 패턴)
 4. PostgreSQL + PGVector
 5. Ollama
