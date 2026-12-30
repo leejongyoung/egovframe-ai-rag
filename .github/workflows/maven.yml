@@ -89,17 +89,21 @@ jobs:
           else
             docker exec db redis-cli --raw FT.SEARCH document-index '*' LIMIT 0 0 | grep -x 1
           fi
+          session=$(curl -fsS -X POST http://localhost:8080/api/chat/sessions | jq -er '.sessionId | select(length > 0)')
           curl -fsSG --max-time 150 -H 'Accept: text/event-stream' \
+            --data-urlencode "sessionId=$session" \
             --data-urlencode 'message=Which three JDK versions does the eGovFrame sample project support?' \
             --data-urlencode 'model=qwen2.5:0.5b' http://localhost:8080/ai/rag/stream > "$RUNNER_TEMP/answer.sse"
           grep -E ' 200 .*POST +"/api/chat"' "$RUNNER_TEMP/ollama.log"
           sed -n 's/^data: *//p' "$RUNNER_TEMP/answer.sse" |
             jq -es 'map(.token // .result.output.text // .result.output.content // empty) | join("") | select(length > 0)'
+          curl -fsS "http://localhost:8080/api/chat/sessions/$session/messages" |
+            jq -e 'map(select(.content | length > 0) | .messageType) | select(contains(["USER"]) and any(. == "ASSISTANT" or . == "AI"))'
       - name: Report startup or inference failure
         if: failure()
         working-directory: ${{ runner.temp }}
         run: |
-          for f in app.log ollama.log pull.log answer.sse; do
+          for f in app.log ollama.log answer.sse; do
             if test -f "$f"; then
               tail -c 3200 "$f" | tail -15
             fi
